@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import { empresa, tel, whatsapp } from '../../data/empresa';
+import { migas } from '../../data/schema';
 
 export async function getStaticPaths() {
   const consejos = await getCollection('consejos');
@@ -15,7 +16,8 @@ const { Content } = await render(consejo);
 const otros = (await getCollection('consejos')).filter((c) => c.id !== consejo.id).slice(0, 3);
 const fecha = consejo.data.fecha.toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
-const schema = {
+const urlConsejo = `${empresa.sitio}/consejos/${consejo.id}`;
+const schema = [{
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: consejo.data.titulo,
@@ -23,8 +25,12 @@ const schema = {
   datePublished: consejo.data.fecha.toISOString().slice(0, 10),
   author: { '@type': 'Organization', name: empresa.nombre, url: empresa.sitio },
   publisher: { '@type': 'Organization', name: empresa.nombre, logo: { '@type': 'ImageObject', url: `${empresa.sitio}/img/logo-cerraya.png` } },
-  mainEntityOfPage: `${empresa.sitio}/consejos/${consejo.id}`,
-};
+  mainEntityOfPage: urlConsejo,
+}, migas([
+  { nombre: 'Inicio', url: empresa.sitio },
+  { nombre: 'Consejos', url: `${empresa.sitio}/consejos` },
+  { nombre: consejo.data.titulo, url: urlConsejo },
+])];
 ---
 <Base title={consejo.data.titulo} description={consejo.data.descripcion} schema={schema}>
   <article>

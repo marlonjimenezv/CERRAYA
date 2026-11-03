@@ -1,7 +1,15 @@
 ---
 import Logo from './Logo.astro';
 import { empresa, tel, whatsapp } from '../data/empresa';
+import { servicios, urlServicio } from '../data/servicios';
+import { localidadesBogota } from '../data/localidades';
 const anio = new Date().getFullYear();
+
+// Enlaces directos a lo que más se busca, para darles peso en Google.
+const serviciosPie = ['apertura-de-puertas', 'cambio-de-guardas', 'instalacion-de-cerraduras', 'cerraduras-digitales', 'reparacion-de-cerraduras']
+  .map((slug) => servicios.find((s) => s.slug === slug)!);
+const localidadesPie = ['suba', 'kennedy', 'engativa', 'usaquen', 'chapinero']
+  .map((slug) => localidadesBogota.find((l) => l.slug === slug)!);
 ---
 <footer class="site-footer">
   <div class="container footer-grid">
@@ -16,20 +24,25 @@ const anio = new Date().getFullYear();
     <nav aria-label="Servicios">
       <h2>Servicios</h2>
       <a href="/urgencias">Cerrajería de urgencia 24/7</a>
-      <a href="/servicios">Todos los servicios</a>
+      {serviciosPie.map((s) => <a href={urlServicio(s.slug)}>{s.titulo}</a>)}
       <a href="/puertas-de-vidrio">Puertas de vidrio</a>
       <a href="/camaras-de-seguridad">Cámaras de seguridad</a>
       <a href="/llaves-de-carro">Llaves de carro</a>
-      <a href="/cerraduras">Cerraduras que vendemos</a>
-      <a href="/cerraduras-con-instalacion">Cerraduras con instalación</a>
-      <a href="/mantenimiento">Mantenimiento preventivo</a>
-      <a href="/cerrajero-en">Cobertura en Bogotá</a>
+      <a href="/servicios">Todos los servicios</a>
+    </nav>
+    <nav aria-label="Cobertura">
+      <h2>Cobertura</h2>
+      {localidadesPie.map((l) => <a href={`/cerrajero-en/${l.slug}`}>Cerrajero en {l.nombre}</a>)}
       <a href="/cerrajero-norte-de-bogota">Cerrajero en el norte</a>
-      <a href="/promociones">Promociones</a>
-      <a href="/cotizar">Pedir cotización</a>
+      <a href="/cerrajero-en">Las {localidadesBogota.length} localidades</a>
     </nav>
     <nav aria-label="Cerraya">
       <h2>Cerraya</h2>
+      <a href="/cerraduras">Cerraduras que vendemos</a>
+      <a href="/cerraduras-con-instalacion">Cerraduras con instalación</a>
+      <a href="/mantenimiento">Mantenimiento preventivo</a>
+      <a href="/promociones">Promociones</a>
+      <a href="/cotizar">Pedir cotización</a>
       <a href="/consejos">Consejos del cerrajero</a>
       <a href="/aliados">Trabaja con nosotros</a>
       <a href="/resena">Califica tu servicio</a>
@@ -50,7 +63,7 @@ const anio = new Date().getFullYear();
 
 <style>
   .site-footer { background: var(--green-950); color: var(--on-green-muted); padding: 3.5rem 0 1.5rem; font-size: .93rem; }
-  .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 2.5rem; }
+  .footer-grid { display: grid; grid-template-columns: 1.3fr repeat(4, 1fr); gap: 2rem; }
   .footer-brand { color: var(--cream); font-size: 1.1rem; }
   .footer-brand p { color: var(--on-green-muted); font-size: .93rem; margin: 1rem 0; max-width: 34ch; }
   .footer-rating { color: var(--cream); text-decoration: none; font-size: .9rem; }
@@ -60,6 +73,7 @@ const anio = new Date().getFullYear();
   .footer-contact p { margin-top: .5rem; }
   .footer-bottom { border-top: 1px solid rgba(247, 245, 232, .1); margin-top: 2.5rem; padding-top: 1.25rem; font-size: .85rem; }
   .footer-bottom p { margin: 0; }
-  @media (max-width: 860px) { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-brand { grid-column: 1 / -1; } }
+  @media (max-width: 1060px) { .footer-grid { grid-template-columns: repeat(4, 1fr); } .footer-brand { grid-column: 1 / -1; } }
+  @media (max-width: 860px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 520px) { .footer-grid { grid-template-columns: 1fr; } }
 </style>
